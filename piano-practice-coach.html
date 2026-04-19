@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piano Practice Coach</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:           #0d0c0b;
+            --surface:      #161513;
+            --card:         #1b1917;
+            --border:       #272420;
+            --border-light: #302c28;
+            --accent:       #c9a96e;
+            --accent-dim:   rgba(201, 169, 110, 0.12);
+            --text:         #e4ddd0;
+            --text-sub:     #7a7267;
+            --text-muted:   #48443c;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Cormorant', Georgia, serif;
+            font-weight: 400;
+            min-height: 100vh;
+        }
+
+        /* ── Header ── */
+        header {
+            padding: 88px 40px 64px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            font-size: 10.5px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 6vw, 4.8rem);
+            font-weight: 300;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--text-sub);
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ── Main ── */
+        main {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 64px 40px 120px;
+        }
+
+        /* ── Form sections ── */
+        .form-section { margin-bottom: 60px; }
+
+        .section-number {
+            font-size: 10px;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .section-hint {
+            font-size: 0.92rem;
+            font-style: italic;
+            color: var(--text-sub);
+            margin-bottom: 28px;
+        }
+
+        /* ── Chips ── */
+        .chip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            padding: 9px 18px;
+            border-radius: 2px;
+            font-family: 'Cormorant', serif;
+            font-size: 0.98rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+            user-select: none;
+        }
+
+        .chip:hover {
+            border-color: var(--border-light);
+            color: var(--text);
+        }
+
+        .chip.selected {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ── Divider ── */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 0 0 60px;
+        }
+
+        /* ── Submit ── */
+        .submit-wrap { text-align: center; }
+
+        .submit-btn {
+            background: var(--accent);
+            color: #0d0c0b;
+            border: none;
+            padding: 15px 52px;
+            font-family: 'Cormorant', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: opacity 0.16s ease;
+        }
+
+        .submit-btn:hover { opacity: 0.82; }
+
+        .submit-note {
+            margin-top: 14px;
+            font-size: 0.84rem;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* ── Results ── */
+        #results {
+            display: none;
+            margin-top: 88px;
+            padding-top: 64px;
+            border-top: 1px solid var(--border);
+        }
+
+        #results.visible { display: block; }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 52px;
+        }
+
+        .results-header h2 {
+            font-size: 2.1rem;
+            font-weight: 300;
+            color: var(--text);
+        }
+
+        .results-header p {
+            font-style: italic;
+            color: var(--text-sub);
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+
+        /* ── Result cards ── */
+        .result-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 36px 40px;
+            margin-bottom: 20px;
+        }
+
+        .card-label {
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 18px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        /* Tip list */
+        .tip-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tip-list li {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 1rem;
+            line-height: 1.65;
+            color: var(--text);
+        }
+
+        .tip-list li:last-child { border-bottom: none; }
+
+        .tip-list li::before {
+            content: '—';
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .tip-list li strong {
+            font-weight: 600;
+        }
+
+        /* Motivation */
+        .motivation-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.85;
+            color: var(--text);
+        }
+
+        /* Fun fact */
+        .fun-fact-text {
+            font-size: 1.02rem;
+            line-height: 1.75;
+            color: var(--text);
+        }
+
+        .fun-fact-source {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            font-style: italic;
+        }
+
+        /* ── Reset ── */
+        .reset-wrap {
+            text-align: center;
+            margin-top: 44px;
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            padding: 11px 36px;
+            font-family: 'Cormorant', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: border-color 0.16s ease, color 0.16s ease;
+        }
+
+        .reset-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 620px) {
+            header       { padding: 60px 24px 44px; }
+            main         { padding: 44px 24px 80px; }
+            .result-card { padding: 24px 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════════ HEADER ════════════════════════════ -->
+<header>
+    <p class="eyebrow">Your personal coach</p>
+    <h1>Piano <em>Practice</em><br>Coach</h1>
+    <p class="subtitle">Tell me what you're working on. I'll give you a focused, tailored practice plan.</p>
+</header>
+
+<!-- ════════════════════════════ MAIN ═════════════════════════════ -->
+<main>
+    <form id="coachForm" novalidate>
+
+        <!-- Q1: Challenges -->
+        <div class="form-section">
+            <p class="section-number">Question 1 of 2</p>
+            <h2 class="section-title">What do you need help with?</h2>
+            <p class="section-hint">Select all that apply — the more specific, the better.</p>
+            <div class="chip-grid" id="challengeGrid"></div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Q2: Genre -->
+        <div class="form-section">
+            <p class="section-number">Question 2 of 2</p>
+            <h2 class="section-title">What genre are you playing?</h2>
+            <p class="section-hint">Select one or more genres that match your current repertoire.</p>
+            <div class="chip-grid" id="genreGrid"></div>
+        </div>
+
+        <div class="submit-wrap">
+            <button type="submit" class="submit-btn">Generate My Plan</button>
+            <p class="submit-note">No account needed. Everything stays on your screen.</p>
+        </div>
+
+    </form>
+
+    <!-- ══════════════════════════ RESULTS ═══════════════════════════ -->
+    <div id="results">
+
+        <div class="results-header">
+            <h2>Your Practice Plan</h2>
+            <p>Based on what you told me.</p>
+        </div>
+
+        <!-- Practice Tips -->
+        <div class="result-card">
+            <p class="card-label">Practice Tips</p>
+            <h3 class="card-title">Focus Areas</h3>
+            <ul class="tip-list" id="tipsList"></ul>
+        </div>
+
+        <!-- Exercises -->
+        <div class="result-card">
+            <p class="card-label">Exercises</p>
+            <h3 class="card-title">Try These This Week</h3>
+            <ul class="tip-list" id="exercisesList"></ul>
+        </div>
+
+        <!-- Motivation -->
+        <div class="result-card">
+            <p class="card-label">A Note for You</p>
+            <p class="motivation-text" id="motivationText"></p>
+        </div>
+
+        <!-- Fun Fact -->
+        <div class="result-card" id="funFactCard">
+            <p class="card-label">Composer Fun Fact</p>
+            <p class="fun-fact-text" id="funFactText"></p>
+            <p class="fun-fact-source" id="funFactSource"></p>
+        </div>
+
+        <div class="reset-wrap">
+            <button type="button" class="reset-btn" id="resetBtn">Start Over</button>
+        </div>
+
+    </div>
+</main>
+
+<!-- ════════════════════════════ SCRIPT ════════════════════════════ -->
+<script>
+"use strict";
+
+// ── Challenge options ──────────────────────────────────────────────
+const CHALLENGES = [
+    "Technique",
+    "Finger Independence",
+    "Fast Scale Passages",
+    "Arpeggios",
+    "Leaps",
+    "Octaves",
+    "Voicing Melody Over Accompaniment",
+    "Rhythm",
+    "Rubato",
+    "Pedaling",
+    "Articulation",
+    "Hand Coordination",
+    "Tension",
+    "Musical Expression",
+    "Phrasing",
+    "Dynamics",
+    "Slow Pieces Sounding Repetitive",
+    "Memorization",
+    "Accuracy",
+    "Stamina",
+    "Performance Nerves"
+];
+
+// ── Genre options ──────────────────────────────────────────────────
+const GENRES = [
+    "Baroque", "Classical", "Romantic", "Impressionist",
+    "Jazz", "Film / Soundtrack", "Pop", "Minimalism", "Contemporary"
+];
+
+// ── Tip & exercise bank ────────────────────────────────────────────
+// Each entry has a tip (what to know) and an exercise (what to do).
+const TIP_BANK = {
+    "Technique": {
+        tip: "Practice slowly with full attention to every finger motion. Use a metronome at 60–70% of your target tempo and prioritize evenness of tone over speed — speed is a byproduct of clarity, not a goal in itself.",
+        exercise: "Play any scale hands separately at ♩ = 60, listening for perfectly even tone between fingers. Increase by 5 BPM each day only when every note sounds equal."
+    },
+    "Finger Independence": {
+        tip: "True finger independence means one hand can play loudly while the other plays softly. This requires deliberate, isolated practice — not just running through pieces and hoping it improves.",
+        exercise: "Hold fingers 1–3 depressed (silent, just resting) and only lift and play fingers 4 and 5 in a trill. Practice 2 minutes daily. Then switch: hold 3–5 and play only 1 and 2."
+    },
+    "Fast Scale Passages": {
+        tip: "Speed is the result of clarity. If any note blurs, slow down. Use dotted-rhythm practice (long-short, then short-long) — this builds uneven muscle patterns that even out when you return to straight rhythm.",
+        exercise: "Take the scale passage from your piece. Break it into groups of 4 notes with a tiny rest between groups. Play until each group is crystal clear, then gradually remove the rests."
+    },
+    "Arpeggios": {
+        tip: "The thumb-tuck is a rotation, not a collapse. Keep your wrist slightly elevated and fluid — it should pivot gently with each thumb crossing, not lock up. Tension in arpeggios almost always lives in the wrist.",
+        exercise: "Isolate just the thumb-crossing moment: play one note, move the thumb under silently, pause, then land on the next note. Repeat until the crossing is noiseless and smooth before adding speed."
+    },
+    "Leaps": {
+        tip: "Your eyes should lead your hands — look at where you are going before your hand gets there. The hand should fly to the destination rather than search for it mid-air. Confidence comes from repetition of just the leap itself.",
+        exercise: "Isolate only the leap — skip everything in between. Play departure note, lift, land on arrival note. Repeat 20 times. Aim for consistent placement before reinserting into context."
+    },
+    "Octaves": {
+        tip: "Tension in octaves almost always comes from gripping. Keep your wrist loose and slightly springy — imagine your arm dropping its weight into the keys rather than your hand squeezing them. Short bursts are safer than long runs.",
+        exercise: "Play 8 octaves, then immediately drop your arm, shake it out, and notice where tension built. Address that spot's technique before continuing. Build to longer sequences only after tension disappears."
+    },
+    "Voicing Melody Over Accompaniment": {
+        tip: "The accompaniment must truly disappear. Practice it at pianissimo so many repetitions that soft becomes the automatic default — only then can the melody sing freely without any conscious effort to suppress the left hand.",
+        exercise: "Play the accompaniment using only your index finger (no natural hand shape). This removes the habit of equal key weight. Return to normal fingering and carry that lightness into the full texture."
+    },
+    "Rhythm": {
+        tip: "Rhythm problems are usually reading problems. If you cannot clap a rhythm accurately away from the piano, you will not play it accurately at the piano. Isolate rhythm completely before adding pitch.",
+        exercise: "Clap or tap your problem rhythm on a table with a metronome. Accent different beats intentionally — beat 1, then 2, then 3. This builds rhythmic control that you then transfer back to the keys."
+    },
+    "Rubato": {
+        tip: "Rubato should feel inevitable to the listener — not random. Every moment of slowing should be 'paid back' with a subtle forward push. Record yourself and listen as an audience member, not a performer.",
+        exercise: "First, master the passage with a strict metronome — notes and fingering must be automatic. Only then allow flexibility. You can only bend time expressively after you own it technically."
+    },
+    "Pedaling": {
+        tip: "Practice entirely without pedal first. Pedal hides mistakes and delays your ear from hearing what is actually happening under your fingers. Add it only after the passage is clean.",
+        exercise: "Play through a passage and change the pedal on each new harmony — not on the beat. Listen for the exact moment of harmonic blur. That blur is your cue: lift and re-press immediately."
+    },
+    "Articulation": {
+        tip: "Exaggerate contrasts first: play very legato, then very staccato, then settle into the composer's written marking. Differences that feel overdone in the practice room often read as just right in performance.",
+        exercise: "Take a short phrase and play it four different ways in a row: full legato, staccato, portato, then as marked. Compare how each feels under your hand and sounds to your ear."
+    },
+    "Hand Coordination": {
+        tip: "Each hand must be automatic before you layer them together. If you have to think about one hand, the other will suffer. The goal is for each hand to run on muscle memory, freeing your attention for the combination.",
+        exercise: "Play the right hand while tapping (not playing) the left hand's rhythm on your knee — and vice versa. This builds coordination without the full complexity of both hands on the keys."
+    },
+    "Tension": {
+        tip: "Tension is almost always a signal of too-fast tempo or incorrect technique. Stop every 10 minutes, drop both arms to your sides, and shake them out gently. Notice which part of your hand or arm tightens first.",
+        exercise: "Record yourself and watch your shoulders and wrists on playback. Drop your shoulders consciously every 30 seconds while you practice. Check bench height — your hips should be at or slightly above knee level."
+    },
+    "Musical Expression": {
+        tip: "Vague playing comes from vague thinking. Ask yourself: what is this piece about? Assign a specific emotion or visual image to each section. The more specific your internal idea, the more expressive your sound will be.",
+        exercise: "Listen to three recordings of your piece. Write one word per section describing each performer's interpretive choice (e.g., 'urgent,' 'tender,' 'distant'). Then decide your own word for each section and play toward it."
+    },
+    "Phrasing": {
+        tip: "Every phrase has a peak — the note toward which everything leans. Find it, mark it in your score, and shape your dynamics and timing to build into and release from that single point. Without a peak, phrases float aimlessly.",
+        exercise: "Play through your phrase and sing the melody simultaneously. Notice where your voice naturally rises in intensity — that is usually your phrase peak. Let the piano mirror what your voice does naturally."
+    },
+    "Dynamics": {
+        tip: "Soft playing requires more control, not less. Pianissimo is one of the hardest skills in piano playing. Practice your full range every day so the extremes feel natural and available to you.",
+        exercise: "Play a scale from ppp to fff (crescendo ascending) and back to ppp (diminuendo descending). Make each dynamic step gradual and intentional. Every note should be a different shade from the one before."
+    },
+    "Slow Pieces Sounding Repetitive": {
+        tip: "Repetition in slow music is an invitation for variation. Each return of a theme can have slightly different color, pedaling, or breath. Silence and stillness are not empty — they are musical events with weight.",
+        exercise: "If a section repeats, mark it 'A1' and 'A2' in your score. Write one adjective for each (e.g., 'questioning' vs. 'resigned'). Play toward that difference consciously — every repetition should be a decision."
+    },
+    "Memorization": {
+        tip: "Memorize in tiny chunks of 2–4 bars. True memorization means you can start from any point in the piece — not just the beginning. Test yourself by beginning from random spots, especially after a break.",
+        exercise: "Identify three 'danger zones' where you might blank in performance. Drill each one 10 times in isolation, starting from the bar before the danger spot to build a running start into it."
+    },
+    "Accuracy": {
+        tip: "Mistakes repeated become memorized. Stop at every error — never play through it. Slow down to the tempo at which you play the passage correctly every single time, then build from there.",
+        exercise: "Practice any error spot in overlapping groups of 3 notes: notes 3–4–5, then 4–5–6, then 5–6–7. This re-contextualizes the mistake and breaks the habit pattern that caused it."
+    },
+    "Stamina": {
+        tip: "Stamina is built by efficiency, not endurance. Tension wastes enormous energy — a relaxed, well-aligned technique can sustain long practice sessions. Focused 30-minute blocks with rest outperform marathon sessions.",
+        exercise: "Play your most demanding passage continuously for 2 minutes at a comfortable tempo. Stop and note where fatigue appeared first. Address that spot's specific technique before building duration."
+    },
+    "Performance Nerves": {
+        tip: "Performance anxiety is a physical response to perceived threat. The antidote is familiarity — perform as often as possible in low-stakes settings. Playing for one person, then two, then more gradually de-threatens the experience.",
+        exercise: "Before each practice session, sit at the bench and take 10 slow, deep breaths. Then play your opening bars as if you are on stage — full attention, no stopping. Build a consistent pre-practice ritual that will transfer to performance."
+    }
+};
+
+// ── Genre fun facts ────────────────────────────────────────────────
+const GENRE_DATA = {
+    "Baroque": {
+        fact: "Johann Sebastian Bach wrote The Well-Tempered Clavier partly as a teaching tool — it covers all 24 major and minor keys and was revolutionary for demonstrating equal temperament tuning. Bach reportedly could hear a complex contrapuntal work once and reproduce it entirely from memory.",
+        source: "— Johann Sebastian Bach (1685–1750)"
+    },
+    "Classical": {
+        fact: "Mozart composed his first symphony at age 8 and was accepted into the Bologna Philharmonic Society at 14 — an honor that typically required years of membership and examination. He had absolute pitch so acute that he reportedly got headaches from instruments even slightly out of tune.",
+        source: "— Wolfgang Amadeus Mozart (1756–1791)"
+    },
+    "Romantic": {
+        fact: "Frédéric Chopin gave fewer than 30 public concerts in his entire career. He was so averse to large halls and audiences that he almost exclusively performed in intimate candlelit salons for close friends — yet composed some of the most emotionally powerful piano music ever written.",
+        source: "— Frédéric Chopin (1810–1849)"
+    },
+    "Impressionist": {
+        fact: "Claude Debussy genuinely disliked being called an 'Impressionist' — a label borrowed from painting critics and applied to his music without his consent. He considered himself simply a French composer interested in color, atmosphere, and sound as an end in itself.",
+        source: "— Claude Debussy (1862–1918)"
+    },
+    "Jazz": {
+        fact: "Bill Evans sometimes devoted an entire practice session to a single two-bar phrase. His approach to jazz harmony — close stacked voicings, treating chords as color rather than function — changed how virtually every jazz pianist after him thinks about the instrument.",
+        source: "— Bill Evans (1929–1980)"
+    },
+    "Film / Soundtrack": {
+        fact: "John Williams studied at Juilliard and worked as a jazz pianist and studio session musician before composing a single film score. He has received Academy Award nominations in six different decades — a record no other composer has matched.",
+        source: "— John Williams (b. 1932)"
+    },
+    "Pop": {
+        fact: "Elton John learned to play piano entirely by ear as a child, able to reproduce a song after a single listen, before ever receiving formal instruction. He was accepted to the Royal Academy of Music at age 11 — attending on weekends while still in primary school.",
+        source: "— Elton John (b. 1947)"
+    },
+    "Minimalism": {
+        fact: "Philip Glass drove a taxi and worked as a licensed plumber in New York City while composing what would become landmark minimalist works. He once installed a dishwasher for art critic Robert Hughes — who had recently published a scathing review of Glass's music.",
+        source: "— Philip Glass (b. 1937)"
+    },
+    "Contemporary": {
+        fact: "Yuja Wang memorizes entire concertos in just a few days by mentally playing through them away from the piano — building what she calls a 'mental keyboard.' She has said that physical practice without a parallel mental practice is nearly useless.",
+        source: "— Yuja Wang (b. 1987)"
+    }
+};
+
+// ── Motivational messages ──────────────────────────────────────────
+const MOTIVATIONS = [
+    "Every pianist you admire was once a beginner who got stuck on this exact kind of problem. The fact that you can identify your weaknesses means you are already thinking like a serious musician.",
+    "Progress on the piano is rarely linear. Some days a passage clicks instantly; others it simply refuses to come together. Both kinds of days are part of the same process. Show up tomorrow.",
+    "The practice room is private — which means it is the one place you are allowed to be imperfect. Play slowly. Play it wrong. Fix it. That is not failure. That is the work.",
+    "Identifying what you struggle with is already half the battle. Most musicians practice what they are already good at. You are choosing to work on what is hard. That is the real discipline.",
+    "Every composer on this list had passages they could not play at first. They sat with the difficulty and practiced anyway. You are in very good company."
+];
+
+// ── Chip builder ───────────────────────────────────────────────────
+function buildChips(items, containerId) {
+    const container = document.getElementById(containerId);
+    items.forEach(label => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = label;
+        btn.dataset.value = label;
+        btn.addEventListener('click', () => btn.classList.toggle('selected'));
+        container.appendChild(btn);
+    });
+}
+
+function getSelected(containerId) {
+    return [...document.querySelectorAll(`#${containerId} .chip.selected`)]
+        .map(btn => btn.dataset.value);
+}
+
+// ── Build results ──────────────────────────────────────────────────
+function buildResults(selectedChallenges, selectedGenres) {
+
+    // Tips ─────────────────────────────────────────────────────────
+    const tipsList = document.getElementById('tipsList');
+    tipsList.innerHTML = '';
+
+    selectedChallenges.forEach(c => {
+        const data = TIP_BANK[c];
+        if (!data) return;
+        const li = document.createElement('li');
+        li.innerHTML = `<span><strong>${c}:</strong> ${data.tip}</span>`;
+        tipsList.appendChild(li);
+    });
+
+    // Exercises ────────────────────────────────────────────────────
+    const exercisesList = document.getElementById('exercisesList');
+    exercisesList.innerHTML = '';
+
+    selectedChallenges.forEach(c => {
+        const data = TIP_BANK[c];
+        if (!data) return;
+        const li = document.createElement('li');
+        li.innerHTML = `<span><strong>${c}:</strong> ${data.exercise}</span>`;
+        exercisesList.appendChild(li);
+    });
+
+    // Motivation ───────────────────────────────────────────────────
+    const idx = Math.floor(Math.random() * MOTIVATIONS.length);
+    document.getElementById('motivationText').textContent = MOTIVATIONS[idx];
+
+    // Fun fact (first selected genre) ─────────────────────────────
+    const funFactCard = document.getElementById('funFactCard');
+    if (selectedGenres.length > 0) {
+        const genre = selectedGenres[0];
+        const gd = GENRE_DATA[genre];
+        if (gd) {
+            document.getElementById('funFactText').textContent = gd.fact;
+            document.getElementById('funFactSource').textContent = gd.source;
+            funFactCard.style.display = 'block';
+        }
+    } else {
+        funFactCard.style.display = 'none';
+    }
+}
+
+// ── Init ───────────────────────────────────────────────────────────
+buildChips(CHALLENGES, 'challengeGrid');
+buildChips(GENRES, 'genreGrid');
+
+document.getElementById('coachForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const selectedChallenges = getSelected('challengeGrid');
+    const selectedGenres     = getSelected('genreGrid');
+
+    if (selectedChallenges.length === 0 && selectedGenres.length === 0) {
+        alert('Please select at least one option before generating your plan.');
+        return;
+    }
+
+    buildResults(selectedChallenges, selectedGenres);
+
+    const results = document.getElementById('results');
+    results.classList.add('visible');
+    setTimeout(() => results.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+});
+
+document.getElementById('resetBtn').addEventListener('click', function () {
+    document.querySelectorAll('.chip.selected').forEach(c => c.classList.remove('selected'));
+    document.getElementById('results').classList.remove('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
