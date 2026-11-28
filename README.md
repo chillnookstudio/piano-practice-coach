@@ -1,0 +1,71 @@
+# Piano Practice Coach
+
+A free, private practice coach for pianists. It's plain HTML, CSS and JavaScript, with no build step, no accounts and no tracking.
+
+_Track: project development_
+
+## 1. What's here
+
+| Page | Folder | What it does |
+|---|---|---|
+| Home | `index.html` | Intro, four tiles, your streak |
+| Practice plan | `plan/` | 3 questions → timed plan → guided session → save to log |
+| Quick challenge | `quick/` | Random 2–10 min playing / listening / theory task with a timer |
+| Metronome | `metronome/` | Tap tempo, subdivisions, accents, tempo ladder |
+| Practice log | `log/` | Streak, last 7 days, history, add/delete, download as text |
+| About / Privacy | `about/`, `privacy/` | About has **EDIT ME** spots for your story |
+
+Shared files:
+- `css/base.css` holds the colors (`:root`), the light theme, buttons, cards and animations.
+- `css/pages.css` holds the page-specific styles.
+- `js/main.js` has the shared helpers (`Coach.*`: storage, toast, chime, copy, keep-awake, fade-ins, theme toggle).
+- `js/data.js` holds **all the coaching content**.
+- `js/metronome-engine.js` (+ `tick-worker.js`) is the accurate click, used by the metronome page and the guided session.
+- `js/log-store.js` is the practice log (browser storage only).
+- `sw.js` and `manifest.webmanifest` handle offline mode and installing it as an app.
+- `v1-original/` is the original single-file version, kept for reference. It isn't linked from the site.
+
+## 2. Open it on your computer
+Double-click `index.html`. Everything works, except offline/install mode, which needs a real web address.
+
+## 3. Editing content
+Everything lives in `js/data.js`:
+- **New challenge:** add the name to `challengeOrder` **and** an entry in `challenges` with the same name (`tip`, `exercise`, and optionally `tempo`, `study`, `listen`).
+- **New genre:** add it to `genreOrder` and `genres`.
+- **Quick challenges:** add items to `quick.play`, `quick.listen` or `quick.theory`.
+- **Plan timing:** edit `LAYOUT` at the top of `plan/plan.js`.
+
+Copyright rule: write everything in your own words. Only recommend public-domain studies, and link to free IMSLP pages. See `project-development-piano-content-research.md`.
+
+**If you add a new file, add it to `FILES` in `sw.js` and bump `VERSION`.**
+
+## 4. Where it lives online
+- **Live site:** https://oliviainaloha11-dev.github.io/piano-practice-coach/
+- **Code:** https://github.com/oliviainaloha11-dev/piano-practice-coach (public)
+- **Hosting:** GitHub Pages, from the `main` branch, root folder. It's free.
+- **First published:** 2026-11-28.
+- **Not uploaded:** `v1-original/` (listed in `.gitignore`).
+
+### Publishing an update
+From this folder in Terminal:
+```
+git add -A
+git commit -m "Describe the change"
+git push
+```
+GitHub Pages rebuilds in about a minute. **If you changed or added a file, bump `VERSION` in `sw.js`** (for example `ppc-v2`), so phones that installed the app pick up the change.
+
+### Things that name the web address
+If the address ever changes (for example, to a custom domain), update it in these places:
+- the `canonical` and `og:` tags at the top of each page
+- `robots.txt`
+- `sitemap.xml`
+
+### Custom domain (optional, later)
+Same as exhale:
+1. Buy the domain (Porkbun).
+2. Add a `CNAME` file containing the domain.
+3. Add GitHub's DNS records at Porkbun.
+4. Turn on **Enforce HTTPS** in Settings → Pages.
+
+After publishing, test it on your phone: install it ("Add to Home Screen"), turn on airplane mode, and try the metronome.

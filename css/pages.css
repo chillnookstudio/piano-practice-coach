@@ -1,0 +1,242 @@
+/* =========================================================
+   pages.css — styles for the individual pages
+   (home, plan + session, quick, metronome, log, about)
+   ========================================================= */
+
+/* ── Home ────────────────────────────────────────────────── */
+.home-head { padding-bottom: 64px; }
+.home-cta { margin-top: 36px; }
+.streak-line { margin-top: 22px; font-style: italic; color: var(--accent); }
+
+.tiles { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tile {
+  display: flex; flex-direction: column; gap: 10px; height: 100%;
+  background: var(--card); border: 1px solid var(--border); border-radius: 2px;
+  padding: 30px 30px 32px; text-decoration: none; color: var(--text);
+  transition: border-color .25s var(--ease), transform .25s var(--ease), background-color .4s var(--ease);
+}
+.tile:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+.tile-num { font-size: 0.72rem; letter-spacing: 0.28em; color: var(--text-muted); }
+.tile-title { font-size: 1.55rem; font-weight: 400; }
+.tile:hover .tile-title { color: var(--accent); }
+.tile-text { color: var(--text-sub); font-size: 1.02rem; line-height: 1.55; }
+.home-note { text-align: center; margin-top: 44px; font-style: italic; color: var(--text-muted); }
+
+/* ── Plan form ───────────────────────────────────────────── */
+.form-section { margin-bottom: 56px; }
+.under-chips { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; margin-top: 16px; }
+.link-btn {
+  background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;
+  font-size: 1rem; font-style: italic; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+.link-btn:hover { color: var(--accent-strong); }
+.time-grid .chip { min-width: 92px; justify-content: center; text-align: center; }
+.submit-wrap { text-align: center; }
+.submit-note { margin-top: 14px; }
+.form-error { margin-top: 16px; color: var(--danger); font-style: italic; }
+
+/* ── Results ─────────────────────────────────────────────── */
+#results { margin-top: 84px; padding-top: 60px; border-top: 1px solid var(--border); }
+.results-header { text-align: center; margin-bottom: 32px; }
+.results-header h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); font-weight: 300; line-height: 1.2; }
+.results-header .note { margin-top: 10px; }
+.action-row { margin-bottom: 44px; }
+.reset-row { margin-top: 44px; }
+
+.timeline { list-style: none; }
+.tl-item {
+  display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: baseline;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.tl-item:first-child { padding-top: 0; }
+.tl-item:last-child { border-bottom: none; padding-bottom: 0; }
+.tl-time { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 0.98rem; letter-spacing: 0.04em; }
+.tl-body { display: flex; flex-direction: column; gap: 2px; }
+.tl-label { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
+.tl-title { font-size: 1.15rem; }
+.tl-listen .tl-label, .tl-theory .tl-label { color: var(--text-sub); }
+.deferred { margin-top: 18px; }
+
+.exercise-list .ex-extra { display: block; margin-top: 8px; color: var(--text-sub); font-size: 0.98rem; }
+.motivation-text { font-size: 1.2rem; font-style: italic; line-height: 1.8; }
+.fun-fact-text, .body-text { font-size: 1.05rem; line-height: 1.75; }
+.fun-fact-source { margin-top: 14px; }
+.card-link { margin-top: 14px; }
+.print-only { display: none; }
+
+@media print {
+  .print-only { display: block; text-align: center; margin-top: 16pt; font-style: italic; }
+  #results { margin: 0; padding: 0; border: none; }
+  .results-header { margin-bottom: 8pt; }
+}
+
+/* ── Guided session ──────────────────────────────────────── */
+.session { max-width: 640px; margin: 0 auto; }
+.session-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.session-top .section-number { margin: 0; }
+.sess-progress { display: flex; gap: 4px; margin-bottom: 44px; }
+.sess-progress span { height: 3px; background: var(--border); position: relative; overflow: hidden; border-radius: 1px; }
+.sess-progress span i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); transition: width .3s linear; }
+.sess-progress span.done i { width: 100%; }
+
+.sess-main { text-align: center; }
+.sess-title { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 300; line-height: 1.2; margin-bottom: 30px; }
+
+.ring-wrap { position: relative; width: min(260px, 70vw); aspect-ratio: 1; margin: 0 auto 28px; }
+.ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 2.5; }
+.ring-track { stroke: var(--border); }
+.ring-fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .3s linear, filter .6s var(--ease); }
+.ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-time { font-size: clamp(2.8rem, 9vw, 3.6rem); font-weight: 300; font-variant-numeric: tabular-nums; line-height: 1; }
+.ring-status { margin-top: 8px; font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--text-sub); }
+.time-up .ring-fill { filter: drop-shadow(0 0 8px var(--accent-glow)); }
+.time-up .ring-status { color: var(--accent); }
+.time-up #sessNext { border-color: var(--accent); color: var(--accent); }
+
+.sess-controls { margin-bottom: 30px; }
+.sess-phase {
+  display: inline-block; font-style: italic; color: var(--accent);
+  border: 1px solid var(--accent-dim); background: var(--accent-dim);
+  padding: 6px 16px; border-radius: 2px; margin-bottom: 20px;
+  transition: background-color .5s var(--ease);
+}
+.sess-phase.switched { animation: fadeUp .6s var(--ease) both; }
+.sess-lines { text-align: left; margin: 0 auto 28px; max-width: 560px; }
+.sess-next { margin: 26px 0 14px; }
+.check { display: inline-flex; gap: 10px; align-items: center; color: var(--text-sub); font-size: 0.98rem; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+.mini-met {
+  border: 1px solid var(--border); background: var(--card); padding: 22px 22px 18px;
+  border-radius: 2px; margin: 0 auto 10px; max-width: 560px;
+}
+.mini-met .card-label { margin-bottom: 12px; }
+.mini-met-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
+.mm-bpm { font-size: 2.2rem; font-weight: 300; font-variant-numeric: tabular-nums; min-width: 110px; }
+.mm-bpm small { font-size: 0.7rem; letter-spacing: 0.2em; margin-left: 6px; color: var(--text-sub); }
+.mini-met .meta { margin-top: 12px; }
+
+/* Beat dot (mini + full metronome) */
+.mm-dot, .beat-dot {
+  width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--border-light); display: inline-block;
+}
+.mm-dot.on, .beat-dot.on { animation: beat .22s ease-out; }
+.mm-dot.on.accent, .beat-dot.on.accent { animation-name: beatAccent; }
+@keyframes beat { 0% { background: var(--text-sub); border-color: var(--text-sub); } 100% { background: transparent; } }
+@keyframes beatAccent { 0% { background: var(--accent); border-color: var(--accent); transform: scale(1.25); } 100% { background: transparent; transform: none; } }
+
+/* ── Done screen ─────────────────────────────────────────── */
+.done { text-align: center; max-width: 600px; margin: 0 auto; }
+.done-title { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 300; margin-bottom: 12px; }
+.done .btn-row { margin-top: 26px; }
+.log-form { margin-top: 36px; text-align: left; }
+.log-form .chip-grid { margin-bottom: 22px; }
+
+/* ── Quick challenge ─────────────────────────────────────── */
+.segmented { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+.quick-filters { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; align-items: center; margin-bottom: 40px; }
+.quick-card { text-align: center; padding: 48px 40px 44px; min-height: 300px; }
+.quick-card .card-title { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 300; margin-bottom: 8px; }
+.quick-card .meta { margin-bottom: 22px; }
+.quick-card .body-text { max-width: 560px; margin: 0 auto; text-align: left; }
+.quick-card .card-link { text-align: center; }
+.quick-timer { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.quick-timer .ring-wrap { width: 150px; margin: 0; }
+.quick-timer .ring-time { font-size: 2rem; }
+.quick-actions { margin-top: 30px; }
+.swap { animation: fadeUp .5s var(--ease) both; }
+
+/* ── Metronome page ──────────────────────────────────────── */
+.met { text-align: center; }
+.met-bpm-row { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.met-bpm { font-size: clamp(5rem, 18vw, 8rem); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; min-width: 3ch; }
+.met-unit { display: block; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-sub); margin-top: 6px; }
+.met-tempo-name { font-style: italic; color: var(--text-sub); margin-top: 6px; min-height: 1.6em; }
+.round-btn {
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--border);
+  background: transparent; color: var(--text-sub); font-size: 1.6rem; font-family: inherit; cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.round-btn:hover { border-color: var(--accent); color: var(--accent); }
+.met-slider { max-width: 520px; margin: 30px auto 26px; }
+.beats { display: flex; gap: 14px; justify-content: center; margin: 4px 0 32px; min-height: 20px; }
+.beats .beat-dot { width: 16px; height: 16px; }
+.met-start { min-width: 200px; }
+.met-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.met-settings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; text-align: left; }
+.met-settings label.field { margin: 0; }
+
+.ladder { margin-top: 26px; text-align: left; }
+.ladder-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text-sub); }
+.switch input { accent-color: var(--accent); width: 18px; height: 18px; }
+.ladder-body { margin-top: 22px; }
+.ladder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ladder-track { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 16px; }
+.ladder-track span {
+  font-size: 0.85rem; font-variant-numeric: tabular-nums; padding: 4px 9px; border: 1px solid var(--border);
+  color: var(--text-muted); border-radius: 2px; transition: all .3s var(--ease);
+}
+.ladder-track span.done { color: var(--text-sub); border-color: var(--border-light); }
+.ladder-track span.now { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+.ladder-auto { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 12px; color: var(--text-sub); }
+.ladder-auto select { width: auto; }
+.kbd-hint { margin-top: 30px; }
+
+/* ── Log page ────────────────────────────────────────────── */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.stat { background: var(--card); border: 1px solid var(--border); padding: 24px 22px; border-radius: 2px; }
+.stat-num { font-size: 2.6rem; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-label { margin-top: 10px; font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-sub); }
+
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; height: 170px; margin-top: 10px; }
+.week-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 8px; }
+.week-bar {
+  width: 100%; max-width: 46px; background: var(--accent); border-radius: 1px; min-height: 2px;
+  transform-origin: bottom; animation: grow .7s var(--ease) both; animation-delay: calc(var(--d, 0) * 60ms);
+}
+.week-bar.zero { background: var(--border); }
+.week-min { font-size: 0.82rem; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.week-day { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+.week-col.today .week-day { color: var(--accent); }
+@keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
+
+.entry-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.entry-form .wide { grid-column: 1 / -1; }
+.entries { list-style: none; }
+.entry { padding: 16px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; }
+.entry:last-child { border-bottom: none; }
+.entry-top { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.entry-date { color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.entry-min { color: var(--accent); }
+.entry-feel { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+.entry-focus { grid-column: 1 / 2; }
+.entry-note { grid-column: 1 / 2; font-style: italic; color: var(--text-sub); }
+.entry-del { grid-row: 1; grid-column: 2; background: none; border: none; color: var(--text-muted); cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+.entry-del:hover { color: var(--danger); }
+.empty { text-align: center; padding: 20px 0; }
+.log-tools { margin-top: 30px; }
+
+/* ── Prose pages (about, privacy) ────────────────────────── */
+.prose { max-width: 640px; margin: 0 auto; }
+.prose h2 { font-size: 1.6rem; font-weight: 400; margin: 44px 0 12px; }
+.prose p, .prose li { font-size: 1.1rem; line-height: 1.75; margin-bottom: 14px; }
+.prose ul { padding-left: 20px; }
+.edit-me { background: var(--accent-dim); border-left: 2px solid var(--accent); padding: 12px 16px; }
+
+/* ── Phones ──────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .tiles { grid-template-columns: 1fr; }
+  .tile { padding: 24px 22px; }
+  .tl-item { grid-template-columns: 1fr; gap: 4px; }
+  .met-settings, .ladder-grid { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .stat { padding: 16px 12px; }
+  .stat-num { font-size: 2rem; }
+  .stat-label { letter-spacing: 0.14em; font-size: 0.62rem; }
+  .entry-form { grid-template-columns: 1fr; }
+  .quick-card { padding: 32px 22px; }
+  .week { gap: 6px; height: 140px; }
+}
