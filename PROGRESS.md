@@ -1,6 +1,15 @@
 # Piano Practice Coach: Progress
 
-_Track: project development · Last updated: 2026-11-28 (v2 build)_
+_Track: project development · Last updated: 2026-11-28 (launched)_
+
+## 🌐 LIVE: https://oliviainaloha11-dev.github.io/piano-practice-coach/
+- **Repo:** github.com/oliviainaloha11-dev/piano-practice-coach (public; GitHub Pages from `main`, HTTPS on).
+- **Live check, 2026-11-28:**
+  - all 7 pages load
+  - a plan generates
+  - the font loads
+  - offline mode registered and cached 27 files
+- **The About page's EDIT ME notes are hidden** (they're HTML comments, so visitors can't see them). For now the page shows a one-line placeholder intro. Replace it with your own words when you're ready.
 
 ## ☀️ Check these first
 1. **Open `index.html`** (double-click it) and click through every page.
@@ -51,9 +60,11 @@ _Track: project development · Last updated: 2026-11-28 (v2 build)_
 - Not yet tested on a real phone, in Safari, or by ear.
 - A Chrome note: when you double-click the files, the browser console shows a harmless "manifest blocked" message. It disappears once the site is online.
 
-## Next stage: going public (like exhale)
-- Pick a name and domain.
-- Host the font on the site and add a Content-Security-Policy update.
-- Make a share image (og-image), sitemap and robots.txt.
-- Set up GitHub Pages (see README section 4).
-- Optional: add the GoatCounter visit counter and verify in Search Console.
+## Next steps after launch
+- ✅ GitHub Pages, share image, sitemap and robots.txt are done.
+- Test on your phone: open the link, then Add to Home Screen, then airplane mode, then try the metronome.
+- Optional:
+  - a custom domain (README section 4)
+  - host the font on the site
+  - GoatCounter visit counter
+  - Search Console (submit sitemap.xml)

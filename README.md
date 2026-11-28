@@ -69,3 +69,11 @@ Same as exhale:
 4. Turn on **Enforce HTTPS** in Settings → Pages.
 
 After publishing, test it on your phone: install it ("Add to Home Screen"), turn on airplane mode, and try the metronome.
+
+## 5. Update history
+| Date | Version (`sw.js`) | What changed |
+|---|---|---|
+| 2026-11-28 | ppc-v1 | **Launch of 2.0**: plan with time question + guided session, quick challenges, metronome with tempo ladder, practice log, light mode, offline/install, verified content. Replaced the old April snapshot in this repo. |
+| 2026-11-28 | ppc-v2 | Metronome page gets a proper main heading (accessibility). |
+
+_Add a row every time you publish an update._
