@@ -75,5 +75,6 @@ After publishing, test it on your phone: install it ("Add to Home Screen"), turn
 |---|---|---|
 | 2026-11-28 | ppc-v1 | **Launch of 2.0**: plan with time question + guided session, quick challenges, metronome with tempo ladder, practice log, light mode, offline/install, verified content. Replaced the old April snapshot in this repo. |
 | 2026-11-28 | ppc-v2 | Metronome page gets a proper main heading (accessibility). |
+| 2026-11-28 | ppc-v3 | Added “how to download free from IMSLP” instructions next to score links (Quick + Plan) and on the About page. IMSLP's own “Purchase” buttons and wait screen made free public-domain scores look paid. |
 
 _Add a row every time you publish an update._

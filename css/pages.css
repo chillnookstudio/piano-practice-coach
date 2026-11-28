@@ -71,6 +71,9 @@
   .results-header { margin-bottom: 8pt; }
 }
 
+.imslp-tip { display: block; margin-top: 10px; font-size: 0.9rem; font-style: italic; color: var(--text-muted); line-height: 1.5; }
+.exercise-list + .imslp-tip { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+
 /* ── Guided session ──────────────────────────────────────── */
 .session { max-width: 640px; margin: 0 auto; }
 .session-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }

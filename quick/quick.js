@@ -3,6 +3,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var LABEL = { play: "Playing", listen: "Listening", theory: "Theory" };
+  var IMSLP_TIP = "It's free and public domain. On IMSLP, skip the “Purchase” buttons: click the blue score title, tap “I understand,” and wait about 15 seconds for the free download. No account needed.";
   var kind = "play", maxMin = 99, current = null, lastKey = "";
   var RING = 2 * Math.PI * 54;
   var T = { total: 0, endAt: 0, remaining: 0, timer: null, running: false };
@@ -42,7 +43,8 @@
     $("qHow").textContent = choice.k === "listen" ? (it.notice || it.how || "") : (it.how || "");
     var link = "";
     if (choice.k === "listen") link = linkOut(it.search, "Find a recording");
-    else if (it.imslp) link = linkOut(it.imslp, "Free score on IMSLP");
+    else if (it.imslp) link = linkOut(it.imslp, "Free score on IMSLP") +
+      '<span class="imslp-tip">' + IMSLP_TIP + '</span>';
     $("qLink").innerHTML = link;
     $("qLink").hidden = !link;
 
