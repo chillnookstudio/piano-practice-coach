@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oliviainaloha11-dev.github.io/piano-practice-coach/sitemap.xml
+Sitemap: https://chillnookstudio.github.io/piano-practice-coach/sitemap.xml

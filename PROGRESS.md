@@ -2,8 +2,8 @@
 
 _Track: project development · Last updated: 2026-11-28 (launched)_
 
-## 🌐 LIVE: https://oliviainaloha11-dev.github.io/piano-practice-coach/
-- **Repo:** github.com/oliviainaloha11-dev/piano-practice-coach (public; GitHub Pages from `main`, HTTPS on).
+## 🌐 LIVE: https://chillnookstudio.github.io/piano-practice-coach/
+- **Repo:** github.com/chillnookstudio/piano-practice-coach (public; GitHub Pages from `main`, HTTPS on).
 - **Live check, 2026-11-28:**
   - all 7 pages load
   - a plan generates

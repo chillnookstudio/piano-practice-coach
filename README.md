@@ -40,10 +40,10 @@ Copyright rule: write everything in your own words. Only recommend public-domain
 **If you add a new file, add it to `FILES` in `sw.js` and bump `VERSION`.**
 
 ## 4. Where it lives online
-- **Live site:** https://oliviainaloha11-dev.github.io/piano-practice-coach/
-- **Code:** https://github.com/oliviainaloha11-dev/piano-practice-coach (public)
+- **Live site:** https://chillnookstudio.github.io/piano-practice-coach/
+- **Code:** https://github.com/chillnookstudio/piano-practice-coach (public)
 - **Hosting:** GitHub Pages, from the `main` branch, root folder. It's free.
-- **First published:** 2026-11-28.
+- **First published:** 2026-11-28. Moved to the Chill Nook Studio account on 2026-11-28; the old `oliviainaloha11-dev.github.io` address no longer works.
 - **Not uploaded:** `v1-original/` (listed in `.gitignore`).
 
 ### Publishing an update
@@ -76,5 +76,7 @@ After publishing, test it on your phone: install it ("Add to Home Screen"), turn
 | 2026-11-28 | ppc-v1 | **Launch of 2.0**: plan with time question + guided session, quick challenges, metronome with tempo ladder, practice log, light mode, offline/install, verified content. Replaced the old April snapshot in this repo. |
 | 2026-11-28 | ppc-v2 | Metronome page gets a proper main heading (accessibility). |
 | 2026-11-28 | ppc-v3 | Added “how to download free from IMSLP” instructions next to score links (Quick + Plan) and on the About page. IMSLP's own “Purchase” buttons and wait screen made free public-domain scores look paid. |
+
+| 2026-11-28 | ppc-v4 | **Moved to Chill Nook Studio.** The repo was transferred to `chillnookstudio`; the new address is chillnookstudio.github.io/piano-practice-coach/. Updated the share tags, sitemap and robots.txt. |
 
 _Add a row every time you publish an update._
