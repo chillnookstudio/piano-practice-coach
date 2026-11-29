@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://chillnookstudio.goatcounter.com; connect-src 'self' https://chillnookstudio.goatcounter.com; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Piano Practice Coach</title>
   <meta name="description" content="Why Piano Practice Coach exists: a free, private practice coach for pianists, made by a student.">
@@ -94,5 +94,8 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <!-- Anonymous visit counter (no cookies, no personal data). See the privacy page. -->
+  <script src="../js/count-setup.js"></script>
+  <script data-goatcounter="https://chillnookstudio.goatcounter.com/count" async src="../js/count.js"></script>
 </body>
 </html>

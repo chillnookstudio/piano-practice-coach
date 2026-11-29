@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://chillnookstudio.goatcounter.com; connect-src 'self' https://chillnookstudio.goatcounter.com; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy · Piano Practice Coach</title>
   <meta name="description" content="Piano Practice Coach collects nothing. Your log and settings stay in your own browser.">
@@ -62,7 +62,10 @@
       <li>Your last genre and time choice on the plan page</li>
       <li>Metronome settings, and whether you picked light or dark mode</li>
     </ul>
-    <p class="reveal">None of this is sent anywhere. There are no accounts, no cookies, no ads, and no trackers. Clearing your browser's site data erases it, and so does the "Clear everything" button on the log page.</p>
+    <p class="reveal">None of this is sent anywhere. There are no accounts, no cookies, and no ads. Clearing your browser's site data erases it, and so does the "Clear everything" button on the log page.</p>
+
+    <h2 class="reveal">Anonymous visit counts</h2>
+    <p class="reveal">To know whether the coach is helping anyone, visits are counted with <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, a privacy-friendly counter. It sees which page was opened (for example, "Metronome"), how the visitor got here, screen size, browser type, and rough country. It never sees your log or notes, uses no cookies, doesn't store IP addresses, and can't tell who you are. Only totals are shown, like "40 visits this week."</p>
 
     <h2 class="reveal">Shared computers</h2>
     <p class="reveal">On a school or library computer, anyone using the same browser could open your log. Clear it when you're done, or use your own device.</p>
@@ -81,5 +84,8 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <!-- Anonymous visit counter (no cookies, no personal data). See the privacy page. -->
+  <script src="../js/count-setup.js"></script>
+  <script data-goatcounter="https://chillnookstudio.goatcounter.com/count" async src="../js/count.js"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
    and change VERSION (e.g. "ppc-v2") so phones re-save.
    ========================================================= */
 
-const VERSION = "ppc-v5";  // bump on every update
+const VERSION = "ppc-v6";  // bump on every update
 
 const FILES = [
   "./",
@@ -28,6 +28,8 @@ const FILES = [
   "js/log-store.js",
   "js/metronome-engine.js",
   "js/tick-worker.js",
+  "js/count-setup.js",
+  "js/count.js",
   "plan/index.html",
   "plan/plan.js",
   "quick/index.html",

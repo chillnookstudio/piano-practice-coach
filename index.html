@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <!-- Security lock: this page may only load its own files (plus the Cormorant font from Google Fonts). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://chillnookstudio.goatcounter.com; connect-src 'self' https://chillnookstudio.goatcounter.com; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Piano Practice Coach · a free practice plan for pianists</title>
   <meta name="description" content="A free practice coach for pianists: a timed plan for your exact challenges, a guided session, a metronome with a tempo ladder, quick challenges, and a private practice log. No accounts, no ads.">
@@ -109,5 +109,8 @@
   <script src="js/main.js"></script>
   <script src="js/log-store.js"></script>
   <script src="js/home.js"></script>
+  <!-- Anonymous visit counter (no cookies, no personal data). See the privacy page. -->
+  <script src="js/count-setup.js"></script>
+  <script data-goatcounter="https://chillnookstudio.goatcounter.com/count" async src="js/count.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Piano Practice Coach
 
-A free, private practice coach for pianists. It's plain HTML, CSS and JavaScript, with no build step, no accounts and no tracking.
+A free, private practice coach for pianists. It's plain HTML, CSS and JavaScript, with no build step, no accounts and no tracking (only anonymous visit counts; see Visit counter).
 
 _Track: project development_
 
@@ -80,6 +80,13 @@ After publishing, test it on your phone: install it ("Add to Home Screen"), turn
 - Every page footer shows the © line, linked to the studio homepage.
 - The student chose this on purpose: no "ask to reuse" note and no open license. Don't add either unless they ask.
 
+## Visit counter (GoatCounter)
+- Anonymous visit counts, with no cookies and no personal data. Dashboard: https://chillnookstudio.goatcounter.com (one counter for the homepage, Feeling Compass and Piano Coach; exhale has its own).
+- Files: `js/count.js` (GoatCounter's script, self-hosted, ISC license) and `js/count-setup.js` (our settings: "/plan/index.html" and "/plan/" count as one page; anything after "?" is dropped).
+- The security lock (CSP) allows only `https://chillnookstudio.goatcounter.com` for this.
+- To stop counting your own visits on a device, open the site with `#toggle-goatcounter` at the end of the address. Do it again to undo.
+- Counting is switched off automatically on your own computer (localhost).
+
 ## 5. Update history
 | Date | Version (`sw.js`) | What changed |
 |---|---|---|
@@ -89,5 +96,6 @@ After publishing, test it on your phone: install it ("Add to Home Screen"), turn
 | 2026-11-28 | ppc-v4 | **Moved to Chill Nook Studio.** The repo was transferred to `chillnookstudio`; the new address is chillnookstudio.github.io/piano-practice-coach/. Updated the share tags, sitemap and robots.txt. |
 | 2026-11-28 | ppc-v4 | README: explains that search setup (robots.txt, sitemap, Search Console) is handled by the studio homepage. No site files changed. |
 | 2026-11-28 | ppc-v5 | Every page footer now ends with "© 2026 Olivia · Chill Nook Studio. All rights reserved." (linked to the studio). Added an all-rights-reserved `LICENSE`. |
+| 2026-11-28 | ppc-v6 | Added the studio-wide anonymous visit counter (GoatCounter `chillnookstudio`): `js/count.js` + `js/count-setup.js` on all 7 pages, both added to the offline FILES list. The CSP now allows only that counter. The privacy page has a new "Anonymous visit counts" section, and "no trackers" was removed from the wording. |
 
 _Add a row every time you publish an update._
