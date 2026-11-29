@@ -55,6 +55,9 @@ git push
 ```
 GitHub Pages rebuilds in about a minute. **If you changed or added a file, bump `VERSION` in `sw.js`** (for example `ppc-v2`), so phones that installed the app pick up the change.
 
+### Google search
+Google only reads the `robots.txt` at the top of the address, so the one that counts lives in the **studio homepage repo** (`chillnook-home/robots.txt`). That repo's `sitemap.xml` lists this site's pages too, and one Search Console property for `chillnookstudio.github.io` covers it. The `robots.txt` and `sitemap.xml` in this folder are harmless backups. **If you add a page here, also add it to `chillnook-home/sitemap.xml`.**
+
 ### Things that name the web address
 If the address ever changes (for example, to a custom domain), update it in these places:
 - the `canonical` and `og:` tags at the top of each page
@@ -78,5 +81,6 @@ After publishing, test it on your phone: install it ("Add to Home Screen"), turn
 | 2026-11-28 | ppc-v3 | Added “how to download free from IMSLP” instructions next to score links (Quick + Plan) and on the About page. IMSLP's own “Purchase” buttons and wait screen made free public-domain scores look paid. |
 
 | 2026-11-28 | ppc-v4 | **Moved to Chill Nook Studio.** The repo was transferred to `chillnookstudio`; the new address is chillnookstudio.github.io/piano-practice-coach/. Updated the share tags, sitemap and robots.txt. |
+| 2026-11-28 | ppc-v4 | README: explains that search setup (robots.txt, sitemap, Search Console) is handled by the studio homepage. No site files changed. |
 
 _Add a row every time you publish an update._
