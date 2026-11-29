@@ -6,6 +6,8 @@ _Track: project development_
 
 ## 1. What's here
 
+`LICENSE`: all rights reserved (see Copyright).
+
 | Page | Folder | What it does |
 |---|---|---|
 | Home | `index.html` | Intro, four tiles, your streak |
@@ -73,14 +75,19 @@ Same as exhale:
 
 After publishing, test it on your phone: install it ("Add to Home Screen"), turn on airplane mode, and try the metronome.
 
+## Copyright
+© 2026 Olivia · Chill Nook Studio. **All rights reserved.** See `LICENSE`.
+- Every page footer shows the © line, linked to the studio homepage.
+- The student chose this on purpose: no "ask to reuse" note and no open license. Don't add either unless they ask.
+
 ## 5. Update history
 | Date | Version (`sw.js`) | What changed |
 |---|---|---|
 | 2026-11-28 | ppc-v1 | **Launch of 2.0**: plan with time question + guided session, quick challenges, metronome with tempo ladder, practice log, light mode, offline/install, verified content. Replaced the old April snapshot in this repo. |
 | 2026-11-28 | ppc-v2 | Metronome page gets a proper main heading (accessibility). |
 | 2026-11-28 | ppc-v3 | Added “how to download free from IMSLP” instructions next to score links (Quick + Plan) and on the About page. IMSLP's own “Purchase” buttons and wait screen made free public-domain scores look paid. |
-
 | 2026-11-28 | ppc-v4 | **Moved to Chill Nook Studio.** The repo was transferred to `chillnookstudio`; the new address is chillnookstudio.github.io/piano-practice-coach/. Updated the share tags, sitemap and robots.txt. |
 | 2026-11-28 | ppc-v4 | README: explains that search setup (robots.txt, sitemap, Search Console) is handled by the studio homepage. No site files changed. |
+| 2026-11-28 | ppc-v5 | Every page footer now ends with "© 2026 Olivia · Chill Nook Studio. All rights reserved." (linked to the studio). Added an all-rights-reserved `LICENSE`. |
 
 _Add a row every time you publish an update._

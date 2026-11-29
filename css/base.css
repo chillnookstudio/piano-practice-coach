@@ -242,6 +242,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   letter-spacing: 0.2em; text-transform: uppercase;
 }
 .site-footer a:hover { color: var(--accent); }
+.site-footer .copyright { margin: 8px 0 0; font-size: 0.8rem; }
+.site-footer .copyright a { font-size: inherit; letter-spacing: normal; text-transform: none; color: var(--text-sub); }
 
 /* ── Gentle animations ───────────────────────────────────────
    Anything with .reveal fades up when the page loads (or when
